@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="CSS/main.css">
+    <script src="JS/script.js " defer></script>
+
+    <!--links do boostratp-->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+ 
+
+<body>
+
+    <div class="container">
+        <header>
+            <nav class="navegacao">
+                <div class="logo">
+                    <img src="IMG/logoDaEmpresa.png" alt="">
+                </div>
+
+                <div class="campo-busca">
+
+                    <input type="text" placeholder="Buscar produtos..." id="buscas">
+
+                    <i class="bi bi-search"></i>
+
+                </div>
+
+                <div class="inputsMaisBotoes">
+                    <ul>
+                        <li><a href="MinhaConta" id="minhaConta"><i class="bi bi-person"></i>Minha conta</a></li>
+                        <li><a href="Favoritos" id="favorito"><i class="bi bi-suit-heart-fill"></i>Favoritos</a></li>
+                        <li><a href="Carrinho" id="contador-carrinho"><i class="bi bi-cart-fill"></i>Carrinho</a></li>
+                    </ul>
+                </div>
+            </nav>
+
+            <div class="menu-principal">
+                <ul>
+                    <li><a href="#Inicio"class="btnInicioRoxo"><i class="bi bi-bank2"></i>Inicio</a></li>
+                    <li><a href="#categorias">Categorias</a></li>
+                    <li><a href="#ofertas">Ofertas</a></li>
+                    <li><a href="#sobre">Sobre</a></li>
+                    <li><a href="Contatos" id="abrirContatos">Contatos</a></li>
+                </ul>
+            </div>
+        </header>
+        <main>
+            <section>
+                <div class="container-banner">
+                    <img src="IMG/Banner Gamer Futurista em Neon.png" alt="">
+                </div>
+                <div class="textoSobre-banner">
+                    <h1>MH TechaStore <span class="tema-roxo">2.0</span></h1>
+                    <p>Sua loja de tecnologia<br>
+                        Com as <span class="tema-roxo">melhores ofertas!</span>
+                    </p>
+                    <p>Desempenho,qualidade e inovação em um só lugar.</p>
+                    <button class="btnComprarAgora">Comprar agora<i class="bi bi-arrow-right"></i></button>
+                </div>
+            </section>
+            <!--Seção opcoes de eletronicos-->
+            <section class="categorias" id="categorias">
+                <article class="categoria ativo" data-categoria="todos">
+                    <i class="bi bi-tv"></i>
+                    <h2 class="tituloCategoria">Todos</h2>
+                </article>
+
+                <article class="categoria" id="notebook" data-categoria="notebook">
+                    <i class="bi bi-laptop"></i>
+                    <h2 class="tituloCategoria">Notebook</h2>
+                </article>
+                <article class="categoria" data-categoria="celulares">
+                    <i class="bi bi-phone"></i>
+                    <h2 class="tituloCategoria">Celulares</h2>
+                </article>
+                <article class="categoria" data-categoria="fone">
+                    <i class="bi bi-headset"></i>
+                    <h2 class="tituloCategoria">Fones</h2>
+                </article>
+                <article class="categoria" data-categoria="relogio">
+                    <i class="bi bi-smartwatch"></i>
+                    <h2 class="tituloCategoria">SmartWatch</h2>
+                </article>
+                <article class="categoria" data-categoria="playstation">
+                    <i class="bi bi-controller"></i>
+                    <h2 class="tituloCategoria">Games</h2>
+                </article>
+                <article class="categoria" data-categoria="tv">
+                    <i class="bi bi-tv"></i>
+                    <h2 class="tituloCategoria">TV</h2>
+                </article>
+
+                <article class="categoria" data-categoria="eletrodomestico">
+                    <i class="bi bi-tag"></i>
+                    <h2 class="tituloCategoria">Eletrodoméstico</h2>
+                </article>
+
+            </section>
+            <!--FIM DA Seção opcoes de eletronicos-->
+
+            <!--SEÇÃO DOS CARDS-->
+            <section class="secao-cards" id="ofertas">
+                <div class="destaque">
+                    <h2>Produtos em destaque</h2>
+                    <button class="ver-todos">Ver todos</button>
+                </div>
+                <div class="produtos" data-categoria="notebook" id="notebook">
+
+                    <article class="produto">
+
+                    </article>
+                </div> <!--Fim  Fone jbl-->
+
+
+                <!--janela poupup-->
+                <div class="popup-carrinho" id="popupCarrinho">
+
+                    <div class="cabecalho-carrinho">
+                        <h2>🛒 Meu Carrinho</h2>
+
+                        <button id="fecharCarrinho">
+                            ✖
+                        </button>
+                    </div>
+
+                    <div id="itensCarrinho">
+
+                    </div>
+
+                    <div class="total-carrinho">
+                        <h3>Total da compra:</h3>
+                        <span id="valorTotalCarrinho">R$ 0,00</span>
+                    </div>
+
+                    <button id="finalizarCompra" type="button">
+                        Finalizar compra
+                    </button>
+
+                 </div> <!--FIM janela poupup-->
+
+
+
+                    <!--janela poupup FAVORITOS-->
+                    <div class="popup-favoritos" id="popupfavoritos">
+
+                        <div class="cabecalho-favoritos">
+                            <h2>Favoritos</h2>
+
+                            <button id="fecharFavoritos">
+                                ✖
+                            </button>
+                        </div>
+
+                        <div id="itensfavoritos">
+
+                        </div>
+
+                    </div> <!--FIM janela FAVORITOS-->
+
+                <!-- POPUP DE CONTATOS -->
+                <div class="popup-contatos" id="popupContatos">
+
+                    <div class="cabecalho-contatos">
+
+                        <h2>📞 Entre em contato</h2>
+
+                        <button id="fecharContatos" type="button">
+                            ✖
+                        </button>
+
+                    </div>
+
+                    <div class="informacoes-contatos">
+
+                        <p>📧 E-mail: delimamateushenrique@gmail.com</p>
+
+                        <p>📱 WhatsApp: (16) 98178-6112</p>
+
+                        <p>📍 Localização: Matão-sp</p>
+
+                    </div>
+
+                </div>
+                 <!--FIM janela CONTATOS-->
+
+                  <!-- POPUP MINHA CONTA -->              
+                <div class="popup-minha-conta" id="popupMinhaConta">
+
+                    <div class="cabecalho-minha-conta">
+
+                        <h2>👤 Minha Conta</h2>
+
+                        <button id="fecharMinhaConta" type="button">
+                            ✖
+                        </button>
+
+                    </div>
+
+                    <div class="conteudo-minha-conta">
+
+                        <p class="texto-minha-conta">
+                            Entre na sua conta ou cadastre-se na MH TechStore.
+                        </p>
+
+                        <form id="formMinhaConta">
+
+                            <div class="campo-conta">
+                                <label for="nomeConta">Nome completo</label>
+
+                                <input
+                                    type="text"
+                                    id="nomeConta"
+                                    placeholder="Digite seu nome"
+                                    autocomplete="name"
+                                    required
+                                >
+                            </div>
+
+                            <div class="campo-conta">
+                                <label for="emailConta">E-mail</label>
+
+                                <input
+                                    type="email"
+                                    id="emailConta"
+                                    placeholder="Digite seu e-mail"
+                                    autocomplete="email"
+                                    required
+                                >
+                            </div>
+
+                            <div class="campo-conta">
+                                <label for="senhaConta">Senha</label>
+
+                                <input
+                                    type="password"
+                                    id="senhaConta"
+                                    placeholder="Digite sua senha"
+                                    autocomplete="current-password"
+                                    required
+                                >
+                            </div>
+
+                            <button type="submit" class="botao-entrar-conta">
+                                Entrar
+                            </button>
+
+                            <button type="button"
+                                    class="botao-criar-conta"
+                                    id="criarConta">
+                                Criar minha conta
+                            </button>
+                            <p id="mensagemMinhaConta" role="status"></p>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+                <!-- FIM POPUP MINHA CONTA -->
+
+
+                <!--SECAO  ACIMA DO RÓDAPE -->
+                <section class="secaoAcimaRodape">
+                    <div class="subRodape">
+                        <article class="cardsRodape">
+                            <i class="bi bi-truck"></i>
+                            <div>
+                                <h3>Entrega Rápida</h3>
+                                <p>Para todo brasil</p>
+                            </div>
+                        </article>
+
+                        <article class="cardsRodape">
+                            <i class="bi bi-shield-check"></i>
+                            <div>
+                                <h3>Compra Segura</h3>
+                                <p>Seus dados protegidos</p>
+                            </div>
+                        </article>
+
+                        <article class="cardsRodape">
+                            <i class="bi bi-credit-card"></i>
+                            <div>
+                                <h3>Pagamento Facilitado</h3>
+                                <p>Até 12x no Cartâo</p>
+                            </div>
+                        </article>
+
+                        <article class="cardsRodape">
+                            <i class="bi bi-headset"></i>
+                            <div>
+                                <h3>Suporte Especializado</h3>
+                                <p>Sempre ao seu lado</p>
+                            </div>
+                        </article>
+
+
+                    </div>
+                </section>
+
+        </main>
+    </div>
+
+
+    <footer class="footer">
+
+        <div class="footer-conteudo">
+
+            <div class="footer-logo">
+
+                <img src="IMG/logoDaEmpresa.png" alt="logo">
+
+                <p>
+                    Tecnologia ao seu alcance!
+                </p>
+
+            </div>
+
+            <nav class="footer-menu">
+
+              <a href="#">Inicio</a>
+                <a href="#">Categorias</a>
+                <a href="#" id="sobreRodape">Sobre</a>
+               <a href="#" id="contatoRodape">Contato</a>
+
+            </nav>
+
+            <div class="footer-redes" id="sobre">
+
+              <!-- INSTAGRAM -->
+                <a href="https://www.instagram.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram">
+
+                    <i class="bi bi-instagram"></i>
+
+                </a>
+
+                <!-- YOUTUBE -->
+                <a href="https://www.youtube.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="YouTube">
+
+                    <i class="bi bi-youtube"></i>
+
+                </a>
+
+                <!-- FACEBOOK -->
+                <a href="https://www.facebook.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook">
+
+                    <i class="bi bi-facebook"></i>
+
+                </a>
+
+                <a href="https://www.linkedin.com/in/mateus-henrique-de-lima"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Meu LinkedIn">
+
+                        <i class="bi bi-linkedin"></i>
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="footer-copy">
+
+            © 2026 MH TechStore.
+            Todos os direitos reservados.
+
+        </div>
+
+    </footer>
+                    <!-- POPUP FINALIZAR COMPRA -->
+        <div class="popup-finalizar" id="popupFinalizar">
+
+            <div class="cabecalho-finalizar">
+
+                <h2>🛒 Resumo do pedido</h2>
+
+                <button id="fecharFinalizar" type="button">
+                    ✖
+                </button>
+
+            </div>
+
+            <div class="conteudo-finalizar">
+
+                <p>
+                    Produtos:
+                    <strong id="quantidadeFinalizar">0</strong>
+                </p>
+
+                <p>
+                    Total:
+                    <strong id="totalFinalizar">R$ 0,00</strong>
+                </p>
+
+                <p class="aviso-finalizar">
+                    Esta é uma simulação de compra.
+                    Nenhum pagamento será realizado.
+                </p>
+
+                <button id="confirmarFinalizar" type="button">
+                    Concluir demonstração
+                </button>
+
+            </div>
+
+        </div>
+
+
+
+</body>
+
+</html>
